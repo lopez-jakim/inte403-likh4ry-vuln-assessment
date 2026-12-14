@@ -11,6 +11,7 @@ INTE 403 final project, Group Likh4ry (Group 3). OpenVAS and Wazuh vulnerability
   - `openvas-srv` .10: 6 GB, 4 vCPU, 60 GB
   - `wazuh-srv` .20: 6 GB, 4 vCPU, 50 GB
   - `pup-target-web` .30: 2 GB, 2 vCPU, 25 GB; NAT disabled after setup
+- Defense: a 5-7 minute recorded video on Google Classroom, six parts in the template's order, demo-heavy. Plan: `08-submission-and-defense/VIDEO_PRESENTATION_PLAN.md`.
 - `PROJECT_PLAN.md` wins where an older file disagrees.
 
 ## Working rules
