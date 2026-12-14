@@ -7,7 +7,7 @@
 **Plan status:** Decisions locked 14 December 2026
 **System name:** to be decided by the group
 **Deadline:** Friday, 18 December 2026
-**Submission filename:** `INTE403_FinalProject_Likh4ry_[SystemName].pdf`
+**Submission filename:** `INTE403_FinalProject__Likh4ry_[SystemName].pdf`
 
 ## 1. Sources and how they are used
 
