@@ -5,9 +5,9 @@
 **Topic:** Cybersecurity and Vulnerability Assessment
 **Suggested tools:** OpenVAS / Wazuh
 **Plan status:** Decisions locked 14 December 2026
-**System name:** AegisPUP
+**System name:** to be decided by the group
 **Deadline:** Friday, 18 December 2026
-**Submission filename:** `INTE403_FinalProject___likh4ry_AegisPUP.pdf`
+**Submission filename:** `INTE403_FinalProject___likh4ry_[SystemName].pdf`
 
 ## 1. Sources and how they are used
 
@@ -133,6 +133,8 @@ Save screenshots as `<section-folder>/evidence/TASKID_desc.png`, for example `03
 These come from a text extraction of the PDF. Figures were not reviewed, so check them in the PDF before repeating any of these points to others.
 
 ## 11. To confirm with the instructor
+
+- [ ] Group decision: system name (for the title and filename)
 
 - [ ] Defense date, and whether a live demo is expected
 - [ ] Filename: the template page reads `INTE403_FinalProject__[GroupName]_[SystemName].pdf` (it appears to have two underscores before the group name; ours has three)

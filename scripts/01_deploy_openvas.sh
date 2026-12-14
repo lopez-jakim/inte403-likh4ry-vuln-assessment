@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# AegisPUP: deploy Greenbone Community Containers. Run INSIDE openvas-srv as your normal user.
+# Likh4ry lab: deploy Greenbone Community Containers. Run INSIDE openvas-srv as your normal user.
 # Safe to re-run.
 # Sources: https://greenbone.github.io/docs/latest/22.4/container/
 #          https://docs.docker.com/engine/install/ubuntu/

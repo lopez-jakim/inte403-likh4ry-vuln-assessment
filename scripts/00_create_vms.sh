@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# AegisPUP: create the three lab VMs in VirtualBox. Run on the Ubuntu host as your normal user.
+# Likh4ry lab: create the three lab VMs in VirtualBox. Run on the Ubuntu host as your normal user.
 # Safe to re-run: finished VMs (with the 01-base-clean snapshot) are skipped.
 set -euo pipefail
 
-VM_USER=${VM_USER:-aegis}
+VM_USER=${VM_USER:-likh4ry}
 SSH_KEY=${SSH_KEY:-$HOME/.ssh/id_ed25519}
-CACHE_DIR=${CACHE_DIR:-/tmp/aegispup-cache}
+CACHE_DIR=${CACHE_DIR:-/tmp/likh4ry-cache}
 IMAGE_URL=https://cloud-images.ubuntu.com/releases/noble/release
 IMAGE=ubuntu-24.04-server-cloudimg-amd64.img
 HOSTONLY_IF=vboxnet0
 SNAPSHOT=01-base-clean
-MARKER=aegispup/managed
+MARKER=likh4ry/managed
 # name vcpu ram_MB disk_MB last_ip_octet
 VMS=(
   "openvas-srv    4 6144 61440 10"
@@ -152,7 +152,7 @@ users:
     ssh_authorized_keys:
       - $(cat "$SSH_KEY.pub")
 EOF
-  printf 'instance-id: aegispup-%s\nlocal-hostname: %s\n' "$name" "$name" >"$WORK/meta-data"
+  printf 'instance-id: likh4ry-%s\nlocal-hostname: %s\n' "$name" "$name" >"$WORK/meta-data"
   cat >"$WORK/network-config" <<EOF
 version: 2
 ethernets:

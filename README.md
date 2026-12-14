@@ -1,10 +1,10 @@
-# AegisPUP
+# Likh4ry: INTE 403 Final Project
 
 Vulnerability assessment and security monitoring lab for PUP Taguig, built with **OpenVAS (Greenbone Community Edition)** and **Wazuh**.
 
 INTE 403, Systems Administration & Maintenance · Group Likh4ry (Group 3) · Instructor: Louie Carl R. Mandapat, MIT
 
-**Due Friday, 18 December 2026** as `INTE403_FinalProject___likh4ry_AegisPUP.pdf`
+**Due Friday, 18 December 2026** as `INTE403_FinalProject___likh4ry_[SystemName].pdf`
 
 | Member | Role |
 |---|---|
@@ -81,6 +81,6 @@ These are targets. Progress is shown by the ticked boxes in the task files.
 
 ```bash
 ./scripts/00_create_vms.sh        # on the Ubuntu host, as your normal user
-scp scripts/01_deploy_openvas.sh aegis@192.168.56.10:/tmp/
-ssh -t aegis@192.168.56.10 'bash /tmp/01_deploy_openvas.sh'
+scp scripts/01_deploy_openvas.sh likh4ry@192.168.56.10:/tmp/
+ssh -t likh4ry@192.168.56.10 'bash /tmp/01_deploy_openvas.sh'
 ```
