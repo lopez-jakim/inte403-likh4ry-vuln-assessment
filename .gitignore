@@ -1,0 +1,17 @@
+# Credentials and keys
+.env
+*.pem
+*.key
+secrets/
+
+# VM images and archives
+*.iso
+*.vdi
+*.vmdk
+*.ova
+*.img
+*.tar.gz
+
+# Third-party reference PDFs (do not redistribute)
+Project Template & Assigned Topics - INTE 403-SAM.pdf
+INTE403_HAKX_Finals_Project_Documentation.pdf
