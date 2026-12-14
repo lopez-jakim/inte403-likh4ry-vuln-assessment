@@ -139,6 +139,6 @@ These come from a text extraction of the PDF. Figures were not reviewed, so chec
 
 - [x] Defense format: a 5-7 minute recorded video, uploaded to Google Classroom (announced 14 December 2026). See [08-submission-and-defense/VIDEO_PRESENTATION_PLAN.md](08-submission-and-defense/VIDEO_PRESENTATION_PLAN.md).
 - [ ] Video upload deadline (assumed the same as the report, 18 December 2026)
-- [ ] Filename: the template page reads `INTE403_FinalProject__[GroupName]_[SystemName].pdf` (it appears to have two underscores before the group name; ours has three)
+- [x] Filename: single underscore, `INTE403_FinalProject_Likh4ry_[SystemName].pdf`. The double underscore on the template page is a typo; past groups' submissions use one underscore.
 - [ ] Are both OpenVAS and Wazuh required, or is one enough? (This plan assumes both.)
 - [ ] Is a peer evaluation form provided?

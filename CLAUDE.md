@@ -25,4 +25,6 @@ INTE 403 final project, Group Likh4ry (Group 3). OpenVAS and Wazuh vulnerability
 ## Scripts
 - `scripts/00_create_vms.sh`: host; creates the VMs and `01-base-clean` snapshots.
 - `scripts/01_deploy_openvas.sh`: inside `openvas-srv`; deploys Greenbone.
+- `scripts/02_deploy_wazuh.sh`: inside `wazuh-srv`; installs the Wazuh all-in-one. Run before 03.
+- `scripts/03_setup_target.sh`: inside `pup-target-web`, while NAT is on; installs the Wazuh agent and the intentionally weak test services.
 - Scripts must stay safe to re-run.
