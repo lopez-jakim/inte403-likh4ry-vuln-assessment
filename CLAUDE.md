@@ -1,0 +1,28 @@
+# AegisPUP: project rules
+
+INTE 403 final project, Group Likh4ry (Group 3). OpenVAS and Wazuh vulnerability assessment and monitoring lab for PUP Taguig.
+
+## Locked decisions (14 December 2026)
+- Deadline: Friday, 18 December 2026. Sprint 14-17 December.
+- Execution lead: Jakim D. Lopez (all technical work). Zyra Joy O. Niones, Annie Rose S. Raquem and Kalelle Mae B. Victorio: report review, institutional write-up, defense.
+- System name: AegisPUP. Submission filename: `INTE403_FinalProject___likh4ry_AegisPUP.pdf`.
+- Host: Ubuntu Desktop, 22.7 GiB RAM, VirtualBox. Guests: Ubuntu Server 24.04 LTS only.
+- Network: NAT (adapter 1) and Host-Only `vboxnet0` 192.168.56.0/24 (adapter 2).
+  - `openvas-srv` .10: 6 GB, 4 vCPU, 60 GB
+  - `wazuh-srv` .20: 6 GB, 4 vCPU, 50 GB
+  - `pup-target-web` .30: 2 GB, 2 vCPU, 25 GB; NAT disabled after setup
+- `PROJECT_PLAN.md` wins where an older file disagrees.
+
+## Working rules
+- After each **verified** milestone, update `Likh4ry_Report_Skeleton.md` for that milestone only. Record only what was actually run and observed.
+- Save screenshots as `<section-folder>/evidence/TASKID_desc.png`.
+- Task files are `<section-folder>/<NAME>_TASKS.md`; tick a task only when verified.
+- Never commit credentials, keys, VM images or the two reference PDFs. No passwords in scripts, docs or screenshots.
+- HAKX's PDF is another group's work: do not copy its text or figures.
+- Scan only the three lab VMs. Never scan campus or third-party systems.
+- Never commit or push. Jakim does all commits and pushes.
+
+## Scripts
+- `scripts/00_create_vms.sh`: host; creates the VMs and `01-base-clean` snapshots.
+- `scripts/01_deploy_openvas.sh`: inside `openvas-srv`; deploys Greenbone.
+- Scripts must stay safe to re-run.
