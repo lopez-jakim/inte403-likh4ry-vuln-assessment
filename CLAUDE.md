@@ -5,7 +5,7 @@ INTE 403 final project, Group Likh4ry (Group 3). OpenVAS and Wazuh vulnerability
 ## Locked decisions (14 December 2026)
 - Deadline: Friday, 18 December 2026. Sprint 14-17 December.
 - Members: Jakim D. Lopez, Zyra Joy O. Niones, Annie Rose S. Raquem, Kalelle Mae B. Victorio. One is the execution lead (all technical work); the others do report review, institutional write-up and defense. Do not name the execution lead in any file.
-- System name: not yet decided by the group. Use `[SystemName]`; do not propose or assume one. Submission filename: `INTE403_FinalProject__Likh4ry_[SystemName].pdf`.
+- System name: not yet decided by the group. Use `[SystemName]`; do not propose or assume one. Submission filename: `INTE403_FinalProject_Likh4ry_[SystemName].pdf`.
 - Host: Ubuntu Desktop, 22.7 GiB RAM, VirtualBox. Guests: Ubuntu Server 24.04 LTS only.
 - Network: NAT (adapter 1) and Host-Only `vboxnet0` 192.168.56.0/24 (adapter 2).
   - `openvas-srv` .10: 6 GB, 4 vCPU, 60 GB

@@ -5,7 +5,7 @@
 **Members:** [Member 1], [Member 2], [Member 3], [Member 4]
 **Professor:** Louie Carl R. Mandapat, MIT
 **Date:** December 2026
-**Submission file name:** `INTE403_FinalProject__Likh4ry_[SystemName].pdf`
+**Submission file name:** `INTE403_FinalProject_Likh4ry_[SystemName].pdf`
 
 > Legend: `[TODO]` = to fill in · `[SCREENSHOT]` = insert evidence · `[OWNER: x]` = person responsible.
 > Write in your own words and use your own screenshots. Delete this note before submission.
