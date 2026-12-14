@@ -28,7 +28,7 @@
 #### 1.3.1 What problem in PUP Taguig does this solve?
 [TODO – e.g. no formal, recurring vulnerability assessment; limited budget for commercial tools; Data Privacy Act of 2012 (RA 10173) obligations; no continuous monitoring between scans. Add facts you can verify.]
 #### 1.3.2 Which office or department benefits?
-[TODO – IT/MIS office, Campus Director, academic departments, CCIS, students and staff whose data is protected]
+[TODO – IT staff of the campus DOST laboratory (no separate IT office), Campus Director, academic departments, CCIS, students and staff whose data is protected]
 #### 1.3.3 How can this improve campus ICT operations?
 [TODO – proactive posture, cost, compliance readiness, capacity building, regular audits, risk-based decisions]
 
