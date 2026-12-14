@@ -1,6 +1,6 @@
 # 02. System Architecture & Design: Tasks
 
-Report section 2 · Lead: **Jakim** · Phase P1 (Mon 14 Dec) · Rubric: Technical Implementation, System Integration
+Report section 2 · Lead: **Execution lead** · Phase P1 (Mon 14 Dec) · Rubric: Technical Implementation, System Integration
 
 ## Locked lab design
 
