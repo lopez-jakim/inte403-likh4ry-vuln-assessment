@@ -5,9 +5,9 @@
 **Topic:** Cybersecurity and Vulnerability Assessment
 **Suggested tools:** OpenVAS / Wazuh
 **Plan status:** Decisions locked 14 December 2026
-**System name:** to be decided by the group
+**System name:** MASID (Monitoring, Assessment and Scanning for Intrusions and Defects at PUP Taguig)
 **Deadline:** Friday, 18 December 2026
-**Submission filename:** `INTE403_FinalProject_Likh4ry_[SystemName].pdf`
+**Submission filename:** `INTE403_FinalProject_Likh4ry_MASID.pdf`
 
 ## 1. Sources and how they are used
 
@@ -135,10 +135,10 @@ These come from a text extraction of the PDF. Figures were not reviewed, so chec
 
 ## 11. To confirm with the instructor
 
-- [ ] Group decision: system name (for the title and filename)
+- [x] Group decision: system name is MASID (14 December 2026)
 
 - [x] Defense format: a 5-7 minute recorded video, uploaded to Google Classroom (announced 14 December 2026). See [08-submission-and-defense/VIDEO_PRESENTATION_PLAN.md](08-submission-and-defense/VIDEO_PRESENTATION_PLAN.md).
 - [ ] Video upload deadline (assumed the same as the report, 18 December 2026)
-- [x] Filename: single underscore, `INTE403_FinalProject_Likh4ry_[SystemName].pdf`. The double underscore on the template page is a typo; past groups' submissions use one underscore.
+- [x] Filename: single underscore, `INTE403_FinalProject_Likh4ry_MASID.pdf`. The double underscore on the template page is a typo; past groups' submissions use one underscore.
 - [ ] Are both OpenVAS and Wazuh required, or is one enough? (This plan assumes both.)
 - [ ] Is a peer evaluation form provided?

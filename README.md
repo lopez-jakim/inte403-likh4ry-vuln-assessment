@@ -4,7 +4,7 @@ Vulnerability assessment and security monitoring lab for PUP Taguig, built with 
 
 INTE 403, Systems Administration & Maintenance · Group Likh4ry (Group 3) · Instructor: Louie Carl R. Mandapat, MIT
 
-**Due Friday, 18 December 2026** as `INTE403_FinalProject_Likh4ry_[SystemName].pdf`
+**Due Friday, 18 December 2026** as `INTE403_FinalProject_Likh4ry_MASID.pdf`
 
 | Member | Role |
 |---|---|

@@ -8,7 +8,7 @@ Report section 1 · Lead: **R1** · Phase P0-P1 · Rubric: Institutional Relevan
 - [ ] **OV-03** (R1) Confirm deadline, defense date and open questions with the instructor.
 
 ## Writing
-- [ ] **OV-04** (All) Choose the system name. It appears in the title and the PDF filename. Do not reuse HAKX's "VulnShield".
+- [x] **OV-04** (All) Choose the system name: MASID, Monitoring, Assessment and Scanning for Intrusions and Defects (14 December 2026).
 - [ ] **OV-05** (R1) Fill in 1.1 title, group, members, professor, and 1.2 category and tool versions.
 - [ ] **OV-06** (R1) 1.3.1 Problem at PUP Taguig. *Done when:* each factual claim has a source or is worded as an assumption. Do not state that the campus has no assessment program unless someone confirms it.
 - [ ] **OV-07** (R1) 1.3.2 Beneficiaries (the IT staff of the campus DOST laboratory, Campus Director, academic departments, students and staff). PUP Taguig has no separate IT office; confirm the exact lab name.

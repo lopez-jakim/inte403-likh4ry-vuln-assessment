@@ -7,7 +7,7 @@ Lead: **R1** · Phase P5-P6 · Rubric: Presentation & Defense (10%), Reflection 
 - [ ] **SUB-02** (R4) Consistency check: versions, IPs, VM specs, figure numbers and section numbers agree everywhere.
 - [ ] **SUB-03** (All) Originality check: no copied HAKX text or screenshots, outside sources cited.
 - [ ] **SUB-04** (R1) Remove skeleton notes, `[TODO]`, `[OWNER]` and `[SCREENSHOT]` markers.
-- [ ] **SUB-05** (R1) Export to PDF named `INTE403_FinalProject_Likh4ry_[SystemName].pdf`.
+- [ ] **SUB-05** (R1) Export to PDF named `INTE403_FinalProject_Likh4ry_MASID.pdf`.
 - [ ] **SUB-06** (R1) Submit before the finals examination and keep proof of submission.
 
 ## Defense (recorded video, 5-7 minutes)

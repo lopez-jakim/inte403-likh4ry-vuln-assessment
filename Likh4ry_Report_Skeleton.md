@@ -1,11 +1,11 @@
-# [SYSTEM NAME – TBD]: OpenVAS and Wazuh Vulnerability Assessment and Security Monitoring for PUP Taguig
+# MASID: Monitoring, Assessment and Scanning for Intrusions and Defects at PUP Taguig
 
 **INTE 403 – Systems Administration & Maintenance**
 **Group:** Likh4ry (Group 3)
 **Members:** [Member 1], [Member 2], [Member 3], [Member 4]
 **Professor:** Louie Carl R. Mandapat, MIT
 **Date:** December 2026
-**Submission file name:** `INTE403_FinalProject_Likh4ry_[SystemName].pdf`
+**Submission file name:** `INTE403_FinalProject_Likh4ry_MASID.pdf`
 
 > Legend: `[TODO]` = to fill in · `[SCREENSHOT]` = insert evidence · `[OWNER: x]` = person responsible.
 > Write in your own words and use your own screenshots. Delete this note before submission.
