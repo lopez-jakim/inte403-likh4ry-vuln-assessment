@@ -4,7 +4,10 @@
 **Instructor:** Louie Carl R. Mandapat, MIT
 **Topic:** Cybersecurity and Vulnerability Assessment
 **Suggested tools:** OpenVAS / Wazuh
-**Plan status:** Draft for team and project manager review (12 December 2026)
+**Plan status:** Decisions locked 14 December 2026
+**System name:** AegisPUP
+**Deadline:** Friday, 18 December 2026
+**Submission filename:** `INTE403_FinalProject___likh4ry_AegisPUP.pdf`
 
 ## 1. Sources and how they are used
 
@@ -30,13 +33,13 @@ HAKX lists Wazuh only as a future recommendation (Annex E.4). Building it is our
 
 | Criterion | Weight | Where it is earned |
 |---|---|---|
-| Technical Implementation | 25% | [03](03-infrastructure-implementation/TASKS.md) |
-| Institutional Relevance | 20% | [01](01-project-overview/TASKS.md), [06](06-results-analysis/TASKS.md), Annex C in [07](07-annexes/TASKS.md) |
-| Security & Reliability | 15% | [04](04-security-implementation/TASKS.md), [05](05-testing-validation/TASKS.md) |
-| Documentation & Annexes | 15% | [07](07-annexes/TASKS.md) and every section folder |
-| System Integration | 10% | Integration tasks in [03](03-infrastructure-implementation/TASKS.md), [02](02-architecture-design/TASKS.md) |
-| Presentation & Defense | 10% | [08](08-submission-and-defense/TASKS.md) |
-| Reflection & Peer Evaluation | 5% | [08](08-submission-and-defense/TASKS.md) |
+| Technical Implementation | 25% | [03](03-infrastructure-implementation/INFRASTRUCTURE_TASKS.md) |
+| Institutional Relevance | 20% | [01](01-project-overview/OVERVIEW_TASKS.md), [06](06-results-analysis/RESULTS_TASKS.md), Annex C in [07](07-annexes/ANNEXES_TASKS.md) |
+| Security & Reliability | 15% | [04](04-security-implementation/SECURITY_TASKS.md), [05](05-testing-validation/TESTING_TASKS.md) |
+| Documentation & Annexes | 15% | [07](07-annexes/ANNEXES_TASKS.md) and every section folder |
+| System Integration | 10% | Integration tasks in [03](03-infrastructure-implementation/INFRASTRUCTURE_TASKS.md), [02](02-architecture-design/ARCHITECTURE_TASKS.md) |
+| Presentation & Defense | 10% | [08](08-submission-and-defense/SUBMISSION_TASKS.md) |
+| Reflection & Peer Evaluation | 5% | [08](08-submission-and-defense/SUBMISSION_TASKS.md) |
 
 The template also expects the system to be deployable at PUP Taguig, follow best practices, be documented and maintainable by future ICT staff, and simulate real IT operations.
 
@@ -44,63 +47,76 @@ The template also expects the system to be deployable at PUP Taguig, follow best
 
 | Folder | Report section | Task IDs |
 |---|---|---|
-| [01-project-overview](01-project-overview/TASKS.md) | 1 | OV |
-| [02-architecture-design](02-architecture-design/TASKS.md) | 2 | AR |
-| [03-infrastructure-implementation](03-infrastructure-implementation/TASKS.md) | 3 | INF, INT |
-| [04-security-implementation](04-security-implementation/TASKS.md) | 4 | SEC |
-| [05-testing-validation](05-testing-validation/TASKS.md) | 5 | TST |
-| [06-results-analysis](06-results-analysis/TASKS.md) | 6 | RES |
-| [07-annexes](07-annexes/TASKS.md) | Annexes A-G | ANX |
-| [08-submission-and-defense](08-submission-and-defense/TASKS.md) | Submission, defense, reflection | SUB |
+| [01-project-overview](01-project-overview/OVERVIEW_TASKS.md) | 1 | OV |
+| [02-architecture-design](02-architecture-design/ARCHITECTURE_TASKS.md) | 2 | AR |
+| [03-infrastructure-implementation](03-infrastructure-implementation/INFRASTRUCTURE_TASKS.md) | 3 | INF, INT |
+| [04-security-implementation](04-security-implementation/SECURITY_TASKS.md) | 4 | SEC |
+| [05-testing-validation](05-testing-validation/TESTING_TASKS.md) | 5 | TST |
+| [06-results-analysis](06-results-analysis/RESULTS_TASKS.md) | 6 | RES |
+| [07-annexes](07-annexes/ANNEXES_TASKS.md) | Annexes A-G | ANX |
+| [08-submission-and-defense](08-submission-and-defense/SUBMISSION_TASKS.md) | Submission, defense, reflection | SUB |
 
-## 5. Roles (proposed for four members)
+## 5. Team and roles
 
-| Role | Name | Leads |
+| Member | Role | Leads |
 |---|---|---|
-| **R1** Project lead and documentation | ______ | 01, 06, 07, 08 |
-| **R2** OpenVAS engineer | ______ | OpenVAS parts of 02 and 03 |
-| **R3** Wazuh and integration engineer | ______ | Wazuh and integration parts of 02 and 03 |
-| **R4** Security and QA | ______ | 04, 05 |
+| **Jakim D. Lopez** | Execution lead, solo technical execution | 02, 03, 04, 05, technical parts of 06 and 07, submission |
+| Zyra Joy O. Niones | Review, institutional write-up, defense | Shared: 01, 06 impact, Annex C, 08 |
+| Annie Rose S. Raquem | Review, institutional write-up, defense | Shared: 01, 06 impact, Annex C, 08 |
+| Kalelle Mae B. Victorio | Review, institutional write-up, defense | Shared: 01, 06 impact, Annex C, 08 |
 
-Everyone captures evidence for their own tasks, writes a reflection and rehearses the defense.
+The task files still carry role tags from the first draft. Read **R2, R3 and R4** as Jakim, and **R1** as the three teammates with Jakim. Where a task says "All", all four members take part.
 
-## 6. Phases and milestones
+Every member writes their own reflection and rehearses the defense.
 
-The deadline is "before Finals examination". No date is given, so fill in the dates and compress the weeks if needed.
+## 6. Lab environment
 
-| Phase | Suggested timing | Work | Milestone (exit check) | Date |
+Host: Ubuntu Desktop, 22.7 GiB RAM, Oracle VirtualBox. All VMs run Ubuntu Server 24.04 LTS. Adapter 1 is NAT, Adapter 2 is Host-Only (`vboxnet0`, 192.168.56.0/24, host at .1).
+
+| VM | IP | RAM | vCPU | Disk | Purpose |
+|---|---|---|---|---|---|
+| `openvas-srv` | 192.168.56.10 | 6 GB | 4 | 60 GB | Greenbone Community Edition |
+| `wazuh-srv` | 192.168.56.20 | 6 GB | 4 | 50 GB | Wazuh manager, indexer, dashboard |
+| `pup-target-web` | 192.168.56.30 | 2 GB | 2 | 25 GB | Wazuh agent and intentionally vulnerable test services |
+
+NAT on `pup-target-web` is disabled **after** its setup is complete and **before** vulnerable services are left running for scans.
+
+## 7. Four-day sprint
+
+| Date | Phases | Work (Jakim) | Teammates | Milestone (exit check) |
 |---|---|---|---|---|
-| P0 Kickoff | Days 1-3 | Roles, hardware check, title | **M0** Owners assigned, hardware confirmed | ____ |
-| P1 Design | Week 1 | 01, 02 | **M1** Diagram, IP plan, VM sizes agreed | ____ |
-| P2 Build | Weeks 2-3 | 03 | **M2** A scan completes and an agent reports to Wazuh | ____ |
-| P3 Integrate and secure | Week 3 | INT, 04 | **M3** OpenVAS findings appear as Wazuh alerts | ____ |
-| P4 Test | Week 4 | 05 | **M4** All test cases run, evidence saved | ____ |
-| P5 Write up | Week 5 | 06, 07 | **M5** Full draft reviewed | ____ |
-| P6 Deliver | Final days | 08 | **M6** PDF submitted, defense rehearsed | ____ |
+| Mon 14 Dec | P0, P1, P2 starts | Create VMs, deploy OpenVAS, start feed sync, design tables | Read the plan, start 1.3 and Annex C | **M0** VMs reachable, **M1** design agreed, feed sync running |
+| Tue 15 Dec | P2 | Install Wazuh, enroll agent, set up target, first scan | Draft section 1 | **M2** A scan completes and the agent reports to Wazuh |
+| Wed 16 Dec | P3, P4 starts | Integration, hardening, backup scripts | Draft Annex C and 6.2 | **M3** OpenVAS findings appear as Wazuh alerts |
+| Thu 17 Dec | P4, P5 | Tests, restore and failure drills, results, annexes | Review full draft, reflections, rehearse | **M4** tests run, **M5** draft reviewed |
+| Fri 18 Dec | P6 | Export PDF, final check, submit | Final read and rehearsal | **M6** PDF submitted |
 
-**Critical path:** hardware → VMs → Greenbone install and feed sync → first scan → integration → testing → write-up. Start the feed sync early because the first one can take hours.
+**Critical path:** VMs → Greenbone install and feed sync → first scan → integration → testing → write-up.
 
-Write each report section while doing the work. Do not leave all writing to P5.
+After each verified milestone, save the evidence and update `Likh4ry_Report_Skeleton.md`. Do not leave the writing to Thursday.
 
-## 7. Project risks
+**If behind:** keep, in order, a working scan, a Wazuh agent with alerts, the integration, backup/restore, and the report. Drop optional items first (INT-04, INT-05, MFA, extra dashboards).
+
+## 8. Project risks
 
 | Risk | Effect | Response |
 |---|---|---|
-| Host hardware cannot run all VMs at once | Build stalls | Check at P0. Split VMs across two members' laptops on one network, or use smaller lab targets |
-| Feed sync is slow or fails | No scan results | Sync early, keep a VM snapshot after the first good sync |
-| OpenVAS and Wazuh both want port 443 | One dashboard fails to start | Put them on separate VMs |
-| Docker-published ports bypass UFW | Firewall claims are wrong | Test from a blocked host (SEC-04) |
-| No ready-made OpenVAS-to-Wazuh connector assumed | Integration takes longer | Prototype early (INT-01); fall back to manual report import |
+| The three VMs need 14 GB of the host's 22.7 GiB | Host swaps or VMs stall | Close other apps and VMs; start only the VMs a task needs |
+| Feed sync is slow or fails | No scan results | Start Monday; snapshot after the first good sync |
+| Wazuh gets 6 GB, likely below its recommended all-in-one size | Indexer is slow or stops | Check current Wazuh requirements, watch memory, reduce indexer heap if needed |
+| Docker-published ports bypass UFW | Firewall claims are wrong | Bind to the management IP; test from a blocked host (SEC-04) |
+| Integration takes longer than planned | M3 slips | Prototype early (INT-01); fall back to manual report import |
+| Vulnerable target exposed beyond the lab | Compromise | Disable its NAT; no bridged adapter |
 | Scanning devices without permission | Legal and ethical breach | Scan only our own lab VMs; record authorization (SEC-01) |
-| Only one person knows a component | Defense and schedule risk | Pair on each component, keep notes in this repo |
+| One person does all technical work | Schedule and defense risk | Commit notes daily; walk teammates through the system on Thursday |
 
-## 8. Definition of done
+## 9. Definition of done
 
-A task is done when it works, its evidence is saved, its report section is written, and a second member has checked it.
+A task is done when it works, its evidence is saved, its report section is written, and a teammate has reviewed the write-up.
 
-Suggested evidence location: an `evidence/` folder inside each work folder, with files named `TASKID_short-description.png`. Never commit passwords, private keys or real personal data.
+Save screenshots as `<section-folder>/evidence/TASKID_desc.png`, for example `03-infrastructure-implementation/evidence/INF-08_feed-status.png`. Never commit passwords, private keys or real personal data.
 
-## 9. Gaps in the HAKX reference to avoid
+## 10. Gaps in the HAKX reference to avoid
 
 | Gap seen in HAKX | What we do instead |
 |---|---|
@@ -116,11 +132,9 @@ Suggested evidence location: an `evidence/` folder inside each work folder, with
 
 These come from a text extraction of the PDF. Figures were not reviewed, so check them in the PDF before repeating any of these points to others.
 
-## 10. To confirm with the team or instructor
+## 11. To confirm with the instructor
 
-- [ ] Exact submission date and defense date
-- [ ] Member names and role assignments
-- [ ] System name for the title and filename
+- [ ] Defense date, and whether a live demo is expected
+- [ ] Filename: the template page reads `INTE403_FinalProject__[GroupName]_[SystemName].pdf` (it appears to have two underscores before the group name; ours has three)
 - [ ] Are both OpenVAS and Wazuh required, or is one enough? (This plan assumes both.)
 - [ ] Is a peer evaluation form provided?
-- [ ] Is a live demo expected at the defense?
