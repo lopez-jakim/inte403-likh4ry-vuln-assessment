@@ -1,11 +1,11 @@
-# AegisPUP: project rules
+# Group Likh4ry final project: rules
 
 INTE 403 final project, Group Likh4ry (Group 3). OpenVAS and Wazuh vulnerability assessment and monitoring lab for PUP Taguig.
 
 ## Locked decisions (14 December 2026)
 - Deadline: Friday, 18 December 2026. Sprint 14-17 December.
 - Execution lead: Jakim D. Lopez (all technical work). Zyra Joy O. Niones, Annie Rose S. Raquem and Kalelle Mae B. Victorio: report review, institutional write-up, defense.
-- System name: AegisPUP. Submission filename: `INTE403_FinalProject___likh4ry_AegisPUP.pdf`.
+- System name: not yet decided by the group. Use `[SystemName]`; do not propose or assume one. Submission filename: `INTE403_FinalProject___likh4ry_[SystemName].pdf`.
 - Host: Ubuntu Desktop, 22.7 GiB RAM, VirtualBox. Guests: Ubuntu Server 24.04 LTS only.
 - Network: NAT (adapter 1) and Host-Only `vboxnet0` 192.168.56.0/24 (adapter 2).
   - `openvas-srv` .10: 6 GB, 4 vCPU, 60 GB
