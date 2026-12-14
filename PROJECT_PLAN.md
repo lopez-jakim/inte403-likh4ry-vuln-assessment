@@ -89,7 +89,8 @@ NAT on `pup-target-web` is disabled **after** its setup is complete and **before
 | Tue 15 Dec | P2 | Install Wazuh, enroll agent, set up target, first scan | Draft section 1 | **M2** A scan completes and the agent reports to Wazuh |
 | Wed 16 Dec | P3, P4 starts | Integration, hardening, backup scripts | Draft Annex C and 6.2 | **M3** OpenVAS findings appear as Wazuh alerts |
 | Thu 17 Dec | P4, P5 | Tests, restore and failure drills, results, annexes | Review full draft, reflections, rehearse | **M4** tests run, **M5** draft reviewed |
-| Fri 18 Dec | P6 | Export PDF, final check, submit | Final read and rehearsal | **M6** PDF submitted |
+| Thu 17 Dec | P6 | Record demo clips | Record slide segments, edit video | **M5b** video edited, 5-7 min |
+| Fri 18 Dec | P6 | Export PDF, final check, submit | Upload video, final read | **M6** PDF and video submitted |
 
 **Critical path:** VMs → Greenbone install and feed sync → first scan → integration → testing → write-up.
 
@@ -136,7 +137,8 @@ These come from a text extraction of the PDF. Figures were not reviewed, so chec
 
 - [ ] Group decision: system name (for the title and filename)
 
-- [ ] Defense date, and whether a live demo is expected
+- [x] Defense format: a 5-7 minute recorded video, uploaded to Google Classroom (announced 14 December 2026). See [08-submission-and-defense/VIDEO_PRESENTATION_PLAN.md](08-submission-and-defense/VIDEO_PRESENTATION_PLAN.md).
+- [ ] Video upload deadline (assumed the same as the report, 18 December 2026)
 - [ ] Filename: the template page reads `INTE403_FinalProject__[GroupName]_[SystemName].pdf` (it appears to have two underscores before the group name; ours has three)
 - [ ] Are both OpenVAS and Wazuh required, or is one enough? (This plan assumes both.)
 - [ ] Is a peer evaluation form provided?
