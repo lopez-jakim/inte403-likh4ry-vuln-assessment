@@ -4,7 +4,7 @@ Vulnerability assessment and security monitoring lab for PUP Taguig, built with 
 
 INTE 403, Systems Administration & Maintenance · Group Likh4ry (Group 3) · Instructor: Louie Carl R. Mandapat, MIT
 
-**Due Friday, 18 December 2026** as `INTE403_FinalProject___likh4ry_[SystemName].pdf`
+**Due Friday, 18 December 2026** as `INTE403_FinalProject_Likh4ry_[SystemName].pdf`
 
 | Member | Role |
 |---|---|
@@ -35,12 +35,13 @@ Ubuntu host (192.168.56.1)
 
 ## Lab Setup
 
-### Option 1 (Fastest — Pre-Built `.ova` Import)
+### Option 1 (Fastest — Pre-Built `.ova` Import):
 
 Use this option if you are a teammate spinning up the pre-configured 3-VM lab from Team Likh4ry's shared Google Drive.
+Google Drive Link: https://drive.google.com/drive/folders/1ddsWgYhCKlgCjsKBYjxpYAoJQYuC51nk?usp=sharing
 
 #### 1. Download the `.ova` appliances
-Download all three files from the shared Google Drive folder:
+Download all three files from the shared Google Drive folder: 
 - `openvas-srv.ova`
 - `wazuh-srv.ova`
 - `pup-target-web.ova`
@@ -65,14 +66,14 @@ VBoxManage hostonlyif ipconfig vboxnet0 --ip 192.168.56.1 --netmask 255.255.255.
 
 **Using the CLI:**
 ```bash
-VBoxManage import openvas-srv.ova
-VBoxManage import wazuh-srv.ova
-VBoxManage import pup-target-web.ova
+VBoxManage import openvas-srv.ova --vsys 0 --options keepallmacs
+VBoxManage import wazuh-srv.ova --vsys 0 --options keepallmacs
+VBoxManage import pup-target-web.ova --vsys 0 --options keepallmacs
 ```
 
 **Using the VirtualBox GUI:**
 1. Go to **File → Import Appliance...**
-2. Select each `.ova` file one by one, review the VM name and resources, and click **Finish** (keep the existing MAC address policy or ensure Host-Only networking maps to `vboxnet0`).
+2. Select each `.ova` file one by one, review the VM name and resources, set **MAC Address Policy** to **Include all network adapter MAC addresses** (otherwise the VM loses its static IP), and click **Finish**.
 
 #### 4. Verify NIC attachments (critical for isolation)
 Before starting the VMs, check each VM's **Settings → Network**:
@@ -92,13 +93,15 @@ VBoxManage startvm openvas-srv --type headless
 VBoxManage startvm pup-target-web --type headless
 ```
 
+You cannot log in to the VMs themselves (SSH accepts only the execution lead's key). Ask Jakim to send you the dashboard passwords privately.
+
 Once booted (allow 1–2 minutes for OpenVAS and Wazuh services to initialize), open your host browser:
 - **OpenVAS (Greenbone) Web UI:** `https://192.168.56.10/` (accept the self-signed certificate)
   - Username: `admin`
-  - Password: stored inside `openvas-srv` at `~/greenbone-community-edition/.admin-password`
+  - Password: from Jakim (kept in `openvas-srv` at `~/greenbone-community-edition/.admin-password`)
 - **Wazuh Dashboard:** `https://192.168.56.20/` (accept the self-signed certificate)
   - Username: `admin`
-  - Password: stored inside `wazuh-srv` at `~/wazuh-install/credentials.txt`
+  - Password: from Jakim (kept in `wazuh-srv` at `~/wazuh-install/credentials.txt`)
 
 ---
 
