@@ -27,7 +27,7 @@ Aim for about 6:15 so editing cuts or a slow segment never push the video under 
 
 | # | Segment | Time | Mostly | What is on screen |
 |---|---|---|---|---|
-| 1 | Project Overview | 0:00-0:45 (45 s) | Slides | Title slide with `[SystemName]`, four members, objectives, the PUP Taguig problem (no recurring vulnerability assessment or monitoring; Data Privacy Act duties; no budget for commercial tools) |
+| 1 | Project Overview | 0:00-0:45 (45 s) | Slides | Title slide with MASID, four members, objectives, the PUP Taguig problem (no recurring vulnerability assessment or monitoring; Data Privacy Act duties; no budget for commercial tools) |
 | 2 | Architecture & Design | 0:45-1:30 (45 s) | Slides | Architecture diagram and topology: `openvas-srv` .10, `wazuh-srv` .20, `pup-target-web` .30 on Host-Only 192.168.56.0/24; OpenVAS findings flowing into Wazuh |
 | 3 | Infrastructure Implementation | 1:30-3:00 (90 s) | **Demo** | VirtualBox with the three VMs running; Greenbone feed status Current; Wazuh dashboard with the target agent Active; key config files or script run (sped up) |
 | 4 | Security Implementation | 3:00-4:15 (75 s) | **Demo** | Role-based logins (admin vs. limited user); firewall test, blocked host refused and allowed host connects; backup run, then delete-and-restore of real OpenVAS/Wazuh data |
@@ -64,7 +64,7 @@ Assign by segment. The member who did the technical work records the demo clips;
 
 - [ ] Length is between 5:00 and 7:00 (check the exported file, not the editor timeline).
 - [ ] All six required parts appear, in order.
-- [ ] Title, all four member names and `[SystemName]` are shown in segment 1.
+- [ ] Title, all four member names and MASID are shown in segment 1.
 - [ ] Every demo clip is readable and the audio is clear on laptop speakers.
 - [ ] No password, private key or personal data visible anywhere.
 - [ ] Version, IPs and VM specs said in the video match the report.

@@ -1,11 +1,13 @@
-# [SYSTEM NAME – TBD]: OpenVAS and Wazuh Vulnerability Assessment and Security Monitoring for PUP Taguig
+# MASID: Monitoring, Assessment and Scanning for Intrusions and Defects at PUP Taguig
+
+*A Cybersecurity and Vulnerability Assessment Project Using OpenVAS and Wazuh*
 
 **INTE 403 – Systems Administration & Maintenance**
 **Group:** Likh4ry (Group 3)
 **Members:** [Member 1], [Member 2], [Member 3], [Member 4]
 **Professor:** Louie Carl R. Mandapat, MIT
 **Date:** December 2026
-**Submission file name:** `INTE403_FinalProject_Likh4ry_[SystemName].pdf`
+**Submission file name:** `INTE403_FinalProject_Likh4ry_MASID.pdf`
 
 > Legend: `[TODO]` = to fill in · `[SCREENSHOT]` = insert evidence · `[OWNER: x]` = person responsible.
 > Write in your own words and use your own screenshots. Delete this note before submission.
@@ -28,7 +30,7 @@
 #### 1.3.1 What problem in PUP Taguig does this solve?
 [TODO – e.g. no formal, recurring vulnerability assessment; limited budget for commercial tools; Data Privacy Act of 2012 (RA 10173) obligations; no continuous monitoring between scans. Add facts you can verify.]
 #### 1.3.2 Which office or department benefits?
-[TODO – IT/MIS office, Campus Director, academic departments, CCIS, students and staff whose data is protected]
+[TODO – IT staff of the campus DOST laboratory (no separate IT office), Campus Director, academic departments, CCIS, students and staff whose data is protected]
 #### 1.3.3 How can this improve campus ICT operations?
 [TODO – proactive posture, cost, compliance readiness, capacity building, regular audits, risk-based decisions]
 
