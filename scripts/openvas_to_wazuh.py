@@ -3,8 +3,11 @@
 
 Input : a CSV or XML report exported from the Greenbone web interface.
 Output: one JSON object per finding, for example
-  {"integration": "openvas", "host": "192.168.56.30", "port": "21", "severity": "Medium",
-   "cvss": 6.4, "cve": "CVE-1999-0497", "name": "...", "solution": "...", "result_id": "..."}
+  {"integration": "openvas", "target_host": "192.168.56.30", "target_port": "21",
+   "vuln_severity": "Medium", "vuln_cvss": 6.4, "vuln_cve": "CVE-1999-0497", ...}
+
+Field names are prefixed on purpose: Wazuh's index template already defines data.port as an
+object, so a plain "port" field makes the indexer reject the alert (HTTP 400).
 
 Where the lines go (pick one):
   (default)           standard output
@@ -12,7 +15,7 @@ Where the lines go (pick one):
   --remote USER@HOST  append over SSH to FILE on that host (key or ssh-agent login only;
                       no password is read or stored here)
 
-Findings already in the destination (same result_id) are skipped, so running it twice
+Findings already in the destination (same vuln_result_id) are skipped, so running it twice
 does not create duplicate alerts. Severity is derived from the CVSS score:
 Critical >= 9.0, High >= 7.0, Medium >= 4.0, Low > 0, Log = 0 (Log findings are skipped
 unless --include-log is given).
@@ -58,17 +61,17 @@ def finding(host, port, cvss, cve, name, solution, result_id, oid, scan_time):
     cvss = to_float(cvss)
     return {
         "integration": "openvas",
-        "host": clean(host),
-        "port": clean(port) or "general",
-        "severity": severity_for(cvss),
-        "cvss": cvss,
-        "cvss_text": f"{cvss:.1f}",   # Wazuh prints numbers as 6.400000; this is for alert text
-        "cve": clean(cve).replace(", ", ",") or "none",
-        "name": clean(name),
-        "solution": clean(solution, SOLUTION_MAX),
-        "result_id": clean(result_id),
-        "nvt_oid": clean(oid),
-        "scan_time": clean(scan_time),
+        "target_host": clean(host),
+        "target_port": clean(port) or "general",
+        "vuln_severity": severity_for(cvss),
+        "vuln_cvss": cvss,
+        "vuln_cvss_text": f"{cvss:.1f}",   # Wazuh prints numbers as 6.400000; this is for alert text
+        "vuln_cve": clean(cve).replace(", ", ",") or "none",
+        "vuln_name": clean(name),
+        "vuln_solution": clean(solution, SOLUTION_MAX),
+        "vuln_result_id": clean(result_id),
+        "vuln_oid": clean(oid),
+        "vuln_scan_time": clean(scan_time),
     }
 
 
@@ -129,7 +132,7 @@ def existing_ids(args):
     ids = set()
     for line in lines:
         try:
-            ids.add(json.loads(line).get("result_id"))
+            ids.add(json.loads(line).get("vuln_result_id"))
         except (ValueError, AttributeError):
             pass
     return ids
@@ -149,12 +152,12 @@ def main():
     seen = existing_ids(args)
     lines, skipped = [], 0
     for item in read_report(args.report):
-        if item["severity"] == "Log" and not args.include_log:
+        if item["vuln_severity"] == "Log" and not args.include_log:
             continue
-        if item["result_id"] and item["result_id"] in seen:
+        if item["vuln_result_id"] and item["vuln_result_id"] in seen:
             skipped += 1
             continue
-        seen.add(item["result_id"])
+        seen.add(item["vuln_result_id"])
         lines.append(json.dumps(item, ensure_ascii=True, separators=(", ", ": ")))
     payload = "".join(line + "\n" for line in lines)
 

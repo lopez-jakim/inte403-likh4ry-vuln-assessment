@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Likh4ry lab (INT-02/INT-03): let Wazuh read OpenVAS findings and raise alerts.
 # Run INSIDE wazuh-srv as your normal user, after 02_deploy_wazuh.sh. Safe to re-run.
+#   --reset-findings   also back up and empty the findings file, so a report can be ingested again
 #
 # Adds, without touching rules 100100-100102:
 #   - /var/log/openvas-findings.json            (written by scripts/openvas_to_wazuh.py)
@@ -15,9 +16,23 @@ RULES=/var/ossec/etc/rules/likh4ry_openvas_rules.xml
 log() { printf '\n==> %s\n' "$*"; }
 die() { printf 'ERROR: %s\n' "$*" >&2; exit 1; }
 
+reset=0
+case "${1:-}" in
+  "") ;;
+  --reset-findings) reset=1 ;;
+  *) printf 'Usage: %s [--reset-findings]\n' "$0" >&2; exit 2 ;;
+esac
+
 [[ $EUID -ne 0 ]] || die "Run as your normal user; the script uses sudo where needed."
 [[ $(hostname) == wazuh-srv ]] || die "This must run inside wazuh-srv, not on $(hostname)."
 sudo test -x /var/ossec/bin/wazuh-analysisd || die "Wazuh is not installed. Run 02_deploy_wazuh.sh first."
+
+if ((reset)) && sudo test -s "$FINDINGS"; then
+  backup="$FINDINGS.bak-$(date +%Y%m%d-%H%M%S)"
+  log "Backing up the findings file to $backup"
+  sudo cp -p "$FINDINGS" "$backup"
+  sudo truncate -s 0 "$FINDINGS"
+fi
 
 # The file must exist BEFORE Wazuh starts watching it: logcollector skips what a new file already holds.
 sudo touch "$FINDINGS"
@@ -33,28 +48,28 @@ cat >"$new_rules" <<'EOF'
   <rule id="100110" level="5">
     <decoded_as>json</decoded_as>
     <field name="integration">^openvas$</field>
-    <description>OpenVAS finding on $(host):$(port): $(name) (CVSS $(cvss_text), CVE: $(cve))</description>
+    <description>OpenVAS finding on $(target_host):$(target_port): $(vuln_name) (CVSS $(vuln_cvss_text), CVE: $(vuln_cve))</description>
     <group>vulnerability,openvas,</group>
   </rule>
 
   <rule id="100111" level="7">
     <if_sid>100110</if_sid>
-    <field name="severity">^Low$|^Medium$</field>
-    <description>OpenVAS Low/Medium finding on $(host):$(port): $(name) (CVSS $(cvss_text), CVE: $(cve))</description>
+    <field name="vuln_severity">^Low$|^Medium$</field>
+    <description>OpenVAS Low/Medium finding on $(target_host):$(target_port): $(vuln_name) (CVSS $(vuln_cvss_text), CVE: $(vuln_cve))</description>
     <group>vulnerability,openvas,</group>
   </rule>
 
   <rule id="100112" level="10">
     <if_sid>100110</if_sid>
-    <field name="severity">^High$</field>
-    <description>OpenVAS HIGH finding on $(host):$(port): $(name) (CVSS $(cvss_text), CVE: $(cve))</description>
+    <field name="vuln_severity">^High$</field>
+    <description>OpenVAS HIGH finding on $(target_host):$(target_port): $(vuln_name) (CVSS $(vuln_cvss_text), CVE: $(vuln_cve))</description>
     <group>vulnerability,openvas,</group>
   </rule>
 
   <rule id="100113" level="12">
     <if_sid>100110</if_sid>
-    <field name="severity">^Critical$</field>
-    <description>OpenVAS CRITICAL finding on $(host):$(port): $(name) (CVSS $(cvss_text), CVE: $(cve))</description>
+    <field name="vuln_severity">^Critical$</field>
+    <description>OpenVAS CRITICAL finding on $(target_host):$(target_port): $(vuln_name) (CVSS $(vuln_cvss_text), CVE: $(vuln_cve))</description>
     <group>vulnerability,openvas,</group>
   </rule>
 </group>
@@ -93,7 +108,7 @@ if ! sudo cmp -s "$new_rules" "$RULES" || ! sudo cmp -s "$new_conf" "$CONF"; the
 fi
 rm -f "$new_rules" "$new_conf"
 
-if ((changed)) || ! sudo systemctl is-active --quiet wazuh-manager; then
+if ((changed)) || ((reset)) || ! sudo systemctl is-active --quiet wazuh-manager; then
   sudo systemctl restart wazuh-manager
 fi
 for _ in {1..30}; do sudo systemctl is-active --quiet wazuh-manager && break; sleep 2; done
