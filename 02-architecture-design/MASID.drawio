@@ -1,0 +1,109 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="1Zjb1PAeGP6-h6sCM2Kx">
+    <mxGraphModel dx="1348" dy="931" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;strokeWidth=2;align=center;verticalAlign=middle;" value="&lt;b style=&quot;font-size:18px;&quot;&gt;MASID: System Architecture &amp;amp; Network Topology&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px;color:#475569;&quot;&gt;Monitoring, Assessment and Scanning for Intrusions and Defects — PUP Taguig (Team Likh4ry | INTE 403)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="65" width="1320" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="internet" parent="1" style="ellipse;shape=cloud;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#0284C7;strokeWidth=2;align=center;" value="&lt;b style=&quot;font-size:13px;&quot;&gt;Internet (External)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;Package Updates &amp;amp; Feed Sync Only&lt;br&gt;(Greenbone NVT / SCAP / CERT &amp;amp; APT)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="90" width="380" x="490" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="host_box" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=16;spacingTop=8;dashed=0;" value="&lt;b style=&quot;font-size:13px;color:#1E293B;&quot;&gt;Ubuntu Desktop Host — Oracle VirtualBox 7.2.16 (22.7 GiB RAM)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="585" width="1320" x="40" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="mgmt_zone" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.5;verticalAlign=top;align=center;spacingTop=6;dashed=1;" value="&lt;b style=&quot;font-size:11px;color:#1D4ED8;&quot;&gt;MANAGEMENT ZONE — Admin Workstation&lt;/b&gt;" vertex="1">
+          <mxGeometry height="90" width="1260" x="70" y="265" as="geometry" />
+        </mxCell>
+        <mxCell id="admin_pc" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=1.5;align=center;verticalAlign=middle;" value="&lt;b&gt;Host Browser &amp;amp; SSH Client&lt;/b&gt;&lt;br&gt;IP: &lt;b&gt;192.168.56.1&lt;/b&gt; (vboxnet0)&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#475569;&quot;&gt;Roles: Security Admin | IT Operator | Auditor / Guest&lt;/span&gt;" vertex="1">
+          <mxGeometry height="50" width="500" x="430" y="295" as="geometry" />
+        </mxCell>
+        <mxCell id="hostonly_bar" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;align=center;verticalAlign=middle;" value="&lt;b style=&quot;font-size:12px;color:#0F172A;&quot;&gt;VirtualBox Host-Only Network: vboxnet0  |  Subnet: 192.168.56.0/24  (Isolated Lab Network — No VLANs)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="36" width="1260" x="70" y="385" as="geometry" />
+        </mxCell>
+        <mxCell id="zone_scanner" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.5;verticalAlign=top;align=center;spacingTop=5;dashed=1;" value="&lt;b style=&quot;font-size:11px;color:#065F46;&quot;&gt;SCANNER ZONE&lt;/b&gt;" vertex="1">
+          <mxGeometry height="325" width="380" x="70" y="455" as="geometry" />
+        </mxCell>
+        <mxCell id="openvas_vm" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#059669;strokeWidth=2;verticalAlign=top;align=center;spacingTop=8;spacingLeft=6;spacingRight=6;" value="&lt;b style=&quot;font-size:14px;&quot;&gt;openvas-srv&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#065F46;&quot;&gt;&lt;b&gt;192.168.56.10&lt;/b&gt; (Host-Only + NAT)&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#475569;&quot;&gt;Ubuntu Server 24.04 LTS | 4 vCPU | 6 GB RAM | 60 GB Disk&lt;/span&gt;&lt;hr size=&quot;1&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:6px;font-size:11px;&quot;&gt;&lt;b&gt;Greenbone Community Edition (Docker):&lt;/b&gt;&lt;br&gt;• &lt;b&gt;GSA Web UI:&lt;/b&gt; HTTPS 443 / 9392 (bound to .10)&lt;br&gt;• &lt;b&gt;gvmd + PostgreSQL:&lt;/b&gt; Scans &amp;amp; Reports DB&lt;br&gt;• &lt;b&gt;ospd-openvas:&lt;/b&gt; Vulnerability Scanner Engine&lt;br&gt;• &lt;b&gt;Feed Sync:&lt;/b&gt; NVT, SCAP, CERT, GVMD_DATA&lt;br&gt;• &lt;b&gt;SSH:&lt;/b&gt; TCP 22 (key-only from .1)&lt;br&gt;&lt;br&gt;&lt;b&gt;Firewall:&lt;/b&gt; Accepts 22, 443/9392 from 192.168.56.1;&lt;br&gt;outbound scans to 192.168.56.30&lt;/div&gt;" vertex="1">
+          <mxGeometry height="275" width="340" x="90" y="485" as="geometry" />
+        </mxCell>
+        <mxCell id="zone_monitor" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=1.5;verticalAlign=top;align=center;spacingTop=5;dashed=1;" value="&lt;b style=&quot;font-size:11px;color:#5B21B6;&quot;&gt;MONITORING ZONE (SIEM)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="325" width="380" x="490" y="455" as="geometry" />
+        </mxCell>
+        <mxCell id="wazuh_vm" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7C3AED;strokeWidth=2;verticalAlign=top;align=center;spacingTop=8;spacingLeft=6;spacingRight=6;" value="&lt;b style=&quot;font-size:14px;&quot;&gt;wazuh-srv&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#5B21B6;&quot;&gt;&lt;b&gt;192.168.56.20&lt;/b&gt; (Host-Only + NAT)&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#475569;&quot;&gt;Ubuntu Server 24.04 LTS | 4 vCPU | 6 GB RAM + 4 GB Swap | 50 GB Disk&lt;/span&gt;&lt;hr size=&quot;1&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:6px;font-size:11px;&quot;&gt;&lt;b&gt;Wazuh v4.14.11 All-in-One:&lt;/b&gt;&lt;br&gt;• &lt;b&gt;Wazuh Dashboard:&lt;/b&gt; HTTPS 443 (alerts &amp;amp; agents)&lt;br&gt;• &lt;b&gt;Wazuh Manager:&lt;/b&gt; TCP 1514 (events), 1515 (enroll)&lt;br&gt;• &lt;b&gt;Wazuh API:&lt;/b&gt; TCP 55000&lt;br&gt;• &lt;b&gt;Wazuh Indexer:&lt;/b&gt; OpenSearch (2 GB heap)&lt;br&gt;• &lt;b&gt;Custom Rules:&lt;/b&gt; 100100–100102 (SSH / FIM)&lt;br&gt;• &lt;b&gt;SSH:&lt;/b&gt; TCP 22 (key-only from .1)&lt;br&gt;&lt;br&gt;&lt;b&gt;Firewall:&lt;/b&gt; 22, 443 from .1; 1514, 1515 from .30&lt;/div&gt;" vertex="1">
+          <mxGeometry height="275" width="340" x="510" y="485" as="geometry" />
+        </mxCell>
+        <mxCell id="zone_target" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=1.5;verticalAlign=top;align=center;spacingTop=5;dashed=1;" value="&lt;b style=&quot;font-size:11px;color:#991B1B;&quot;&gt;LAB TARGET ZONE (NO INTERNET)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="325" width="420" x="910" y="455" as="geometry" />
+        </mxCell>
+        <mxCell id="target_vm" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#DC2626;strokeWidth=2;verticalAlign=top;align=center;spacingTop=8;spacingLeft=6;spacingRight=6;" value="&lt;b style=&quot;font-size:14px;&quot;&gt;pup-target-web&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#991B1B;&quot;&gt;&lt;b&gt;192.168.56.30&lt;/b&gt; (Host-Only ONLY — NAT Disabled)&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#475569;&quot;&gt;Ubuntu Server 24.04 LTS | 2 vCPU | 2 GB RAM | 25 GB Disk&lt;/span&gt;&lt;hr size=&quot;1&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:6px;font-size:11px;&quot;&gt;&lt;b&gt;Monitoring Agent:&lt;/b&gt;&lt;br&gt;• &lt;b&gt;Wazuh Agent v4.14.11:&lt;/b&gt; Group &lt;i&gt;lab-targets&lt;/i&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;Intentionally Weak Test Services:&lt;/b&gt;&lt;br&gt;• &lt;b&gt;TCP 21:&lt;/b&gt; Anonymous read-only FTP (vsftpd)&lt;br&gt;• &lt;b&gt;TCP 22:&lt;/b&gt; SSH (weak algorithms, key-only)&lt;br&gt;• &lt;b&gt;TCP 80 / 443:&lt;/b&gt; Apache HTTP/HTTPS (weak TLS)&lt;br&gt;• &lt;b&gt;TCP 8080:&lt;/b&gt; Outdated Apache 2.4.49 container&lt;br&gt;&lt;br&gt;&lt;b&gt;Isolation:&lt;/b&gt; Reachable only on 192.168.56.0/24&lt;/div&gt;" vertex="1">
+          <mxGeometry height="275" width="380" x="930" y="485" as="geometry" />
+        </mxCell>
+        <mxCell id="e_nat_ov" edge="1" parent="1" source="openvas_vm" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0284C7;strokeWidth=1.8;dashed=1;endArrow=classic;startArrow=classic;fontSize=10;fontColor=#0369A1;labelBackgroundColor=#FFFFFF;" target="internet" value="NAT: Feed Sync">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="200" y="145" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_nat_wz" edge="1" parent="1" source="wazuh_vm" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0284C7;strokeWidth=1.8;dashed=1;endArrow=classic;startArrow=classic;fontSize=10;fontColor=#0369A1;labelBackgroundColor=#FFFFFF;" target="internet" value="NAT: Updates">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="680" y="205" />
+              <mxPoint x="680" y="205" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_host_ov" edge="1" parent="1" source="admin_pc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1D4ED8;strokeWidth=1.8;endArrow=classic;fontSize=10;fontColor=#1E40AF;labelBackgroundColor=#FFFFFF;" target="openvas_vm" value="HTTPS 443/9392 | SSH 22">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="260" y="320" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_host_wz" edge="1" parent="1" source="admin_pc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1D4ED8;strokeWidth=1.8;endArrow=classic;fontSize=10;fontColor=#1E40AF;labelBackgroundColor=#FFFFFF;" target="wazuh_vm" value="HTTPS 443 | SSH 22">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="680" y="455" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_host_tgt" edge="1" parent="1" source="admin_pc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1D4ED8;strokeWidth=1.5;dashed=1;endArrow=classic;fontSize=10;fontColor=#1E40AF;labelBackgroundColor=#FFFFFF;" target="target_vm" value="SSH 22 (Admin)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1120" y="320" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_ov_wz" edge="1" parent="1" source="openvas_vm" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#059669;strokeWidth=2;endArrow=classic;fontSize=10;fontColor=#065F46;labelBackgroundColor=#FFFFFF;" target="wazuh_vm" value="Integration:&lt;br&gt;Findings (JSON Alerts)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="470" y="610" />
+              <mxPoint x="470" y="610" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_tgt_wz" edge="1" parent="1" source="target_vm" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#7C3AED;strokeWidth=2;endArrow=classic;fontSize=10;fontColor=#5B21B6;labelBackgroundColor=#FFFFFF;" target="wazuh_vm" value="Agent Telemetry&lt;br&gt;TCP 1514 / 1515">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="890" y="610" />
+              <mxPoint x="890" y="610" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_ov_tgt" edge="1" parent="1" source="openvas_vm" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#DC2626;strokeWidth=2.2;endArrow=classic;fontSize=11;fontStyle=1;fontColor=#991B1B;labelBackgroundColor=#FFFFFF;" target="target_vm" value="Vulnerability Scan Flow (TCP 21, 22, 80, 443, 8080)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="260" y="830" />
+              <mxPoint x="1120" y="830" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend_box" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1;fontSize=11;align=center;verticalAlign=middle;" value="&lt;b&gt;Legend:&lt;/b&gt;   &lt;font color=&quot;#0284C7&quot;&gt;&lt;b&gt;---&amp;gt;&lt;/b&gt;&lt;/font&gt; NAT Internet (updates/feeds)    |    &lt;font color=&quot;#1D4ED8&quot;&gt;&lt;b&gt;───&amp;gt;&lt;/b&gt;&lt;/font&gt; Admin Access (HTTPS/SSH)    |    &lt;font color=&quot;#DC2626&quot;&gt;&lt;b&gt;───&amp;gt;&lt;/b&gt;&lt;/font&gt; Vulnerability Scan    |    &lt;font color=&quot;#059669&quot;&gt;&lt;b&gt;───&amp;gt;&lt;/b&gt;&lt;/font&gt; OpenVAS → Wazuh Integration    |    &lt;font color=&quot;#7C3AED&quot;&gt;&lt;b&gt;───&amp;gt;&lt;/b&gt;&lt;/font&gt; Wazuh Agent Telemetry" vertex="1">
+          <mxGeometry height="38" width="1320" x="40" y="855" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
