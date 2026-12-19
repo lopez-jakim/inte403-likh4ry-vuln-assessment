@@ -1,5 +1,7 @@
 # Likh4ry: INTE 403 Final Project
 
+![MASID: Monitoring, Assessment and Scanning for Intrusions and Defects at PUP Taguig](assets/masid-cover.png)
+
 Vulnerability assessment and security monitoring lab for PUP Taguig, built with **OpenVAS (Greenbone Community Edition)** and **Wazuh**.
 
 INTE 403, Systems Administration & Maintenance · Group Likh4ry (Group 3) · Instructor: Louie Carl R. Mandapat, MIT
@@ -13,20 +15,25 @@ INTE 403, Systems Administration & Maintenance · Group Likh4ry (Group 3) · Ins
 | Annie Rose S. Raquem | Report review, institutional write-up, defense |
 | Kalelle Mae B. Victorio | Report review, institutional write-up, defense |
 
+## Submission
+
+The final PDF and the presentation video go in the [SUBMISSION folder on Google Drive](https://drive.google.com/drive/folders/10vQKGjTInX8nRLln2X4jPhylss53BY5-?usp=sharing).
+
 ## What it does
 
 OpenVAS scans a test server for known weaknesses. Wazuh watches that server continuously. OpenVAS findings are fed into Wazuh so both can be seen in one place.
 
 ## Architecture (three VirtualBox VMs)
 
-```
-Ubuntu host (192.168.56.1)
-  |
-  |  Host-Only network: vboxnet0 (192.168.56.0/24)
-  +-- openvas-srv     192.168.56.10   OpenVAS / Greenbone      --scans-->  .30
-  +-- wazuh-srv       192.168.56.20   Wazuh manager + dashboard <--agent--  .30
-  +-- pup-target-web  192.168.56.30   Test web server with deliberate weaknesses
-```
+![MASID system architecture and network topology](assets/masid-architecture.png)
+
+Editable source: [MASID.drawio](02-architecture-design/MASID.drawio) (open it in [diagrams.net](https://app.diagrams.net/)), also on [Google Drive](https://drive.google.com/file/d/19EhQYRMzo-3tdLbQ_pgZzsV2oZhTkl6Y/view?usp=sharing).
+
+| VM | IP address | Role |
+|---|---|---|
+| `openvas-srv` | `192.168.56.10` | OpenVAS / Greenbone; scans `pup-target-web` |
+| `wazuh-srv` | `192.168.56.20` | Wazuh manager and dashboard; receives agent data and OpenVAS findings |
+| `pup-target-web` | `192.168.56.30` | Test web server with deliberate weaknesses; runs the Wazuh agent |
 
 - **Host-Only Network (`vboxnet0`):** `192.168.56.0/24` (host gateway `192.168.56.1`).
 - **NAT Adapter:** Used during initial installation for package downloads. **Keep NAT disabled on `pup-target-web`** after setup so the intentionally vulnerable target remains isolated from external networks.
@@ -196,6 +203,7 @@ These are targets. Progress is shown by the ticked boxes in the task files.
 | [07](07-annexes/ANNEXES_TASKS.md) | Annexes A-G |
 | [08](08-submission-and-defense/SUBMISSION_TASKS.md) | Submission, defense, reflection |
 | `scripts/` | Lab setup scripts |
+| `assets/` | Images used in this README |
 | `export_ovas.sh` | Helper script to shut down and export `.ova` appliances |
 
 ## For teammates: where to contribute
